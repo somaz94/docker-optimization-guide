@@ -6,6 +6,11 @@ updates:
       interval: "monthly"
     commit-message:
       prefix: "chore(go):"
+    groups:
+      go-mod-minor:
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "pip"
     directory: "/python"
@@ -13,6 +18,11 @@ updates:
       interval: "monthly"
     commit-message:
       prefix: "chore(python):"
+    groups:
+      pip-minor:
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "npm"
     directory: "/nodejs"
@@ -20,6 +30,11 @@ updates:
       interval: "monthly"
     commit-message:
       prefix: "chore(nodejs):"
+    groups:
+      npm-minor:
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "maven"
     directory: "/java"
@@ -27,6 +42,11 @@ updates:
       interval: "monthly"
     commit-message:
       prefix: "chore(java):"
+    groups:
+      maven-minor:
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "cargo"
     directory: "/rust"
@@ -34,6 +54,11 @@ updates:
       interval: "monthly"
     commit-message:
       prefix: "chore(rust):"
+    groups:
+      cargo-minor:
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "nuget"
     directory: "/dotnet"
@@ -41,6 +66,11 @@ updates:
       interval: "monthly"
     commit-message:
       prefix: "chore(dotnet):"
+    groups:
+      nuget-minor:
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -48,3 +78,8 @@ updates:
       interval: "monthly"
     commit-message:
       prefix: "chore(ci):"
+    groups:
+      actions-minor:
+        update-types:
+          - "minor"
+          - "patch"
