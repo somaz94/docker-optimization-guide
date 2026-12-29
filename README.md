@@ -61,8 +61,8 @@ A hands-on, step-by-step guide to reducing Docker image sizes by up to **98%**. 
 |------|-----------|-----------|------|-----------|
 | 1 | `rust:1.101` | Naive build | **755 MB** | - |
 | 2 | `rust:1.101-slim` | Slim base | **486 MB** | -35.6% |
-| 3 | `rust:1.101-slim` + `debian-slim` | Multi-stage build | **94.8 MB** | -87.4% |
-| 4 | `rust:1.101-alpine` + `scratch` | Static musl build + scratch | **64.8 MB** | -91.4% |
+| 3 | `rust:1.101-slim` + `debian-slim` | Multi-stage build | **32.9 MB** | -95.6% |
+| 4 | `rust:1.101-alpine` + `scratch` | Static musl build + scratch | **1.53 MB** | -99.8% |
 
 <br/>
 
@@ -105,8 +105,8 @@ Step 4  ██████████                                         6
 Rust Image Size Reduction
 Step 1  ██████████████████████████████████████████████████  755 MB
 Step 2  ████████████████████████████████                    486 MB
-Step 3  ██████                                             94.8 MB
-Step 4  ████                                               64.8 MB
+Step 3  ██                                                 32.9 MB
+Step 4  ▏                                                  1.53 MB
 
 C# .NET Image Size Reduction
 Step 1  ██████████████████████████████████████████████████  1.25 GB
@@ -556,7 +556,7 @@ CMD ["java", "-jar", "app.jar"]
 </details>
 
 <details>
-<summary><b>Rust - Dockerfile.step3</b> (94.8 MB, -87.4%)</summary>
+<summary><b>Rust - Dockerfile.step3</b> (32.9 MB, -95.6%)</summary>
 
 ```dockerfile
 FROM rust:1.101-slim AS builder
@@ -810,7 +810,7 @@ CMD ["java", "org.springframework.boot.loader.launch.JarLauncher"]
 </details>
 
 <details>
-<summary><b>Rust - Dockerfile.step4</b> (64.8 MB, -91.4%)</summary>
+<summary><b>Rust - Dockerfile.step4</b> (1.53 MB, -99.8%)</summary>
 
 ```dockerfile
 FROM rust:1.101-alpine AS builder
@@ -1039,8 +1039,8 @@ docker-optimization-guide/
 │   ├── .dockerignore
 │   ├── Dockerfile.step1     # Full rust base (755 MB)
 │   ├── Dockerfile.step2     # Slim base (486 MB)
-│   ├── Dockerfile.step3     # Multi-stage + debian-slim (94.8 MB)
-│   └── Dockerfile.step4     # musl static + scratch (64.8 MB)
+│   ├── Dockerfile.step3     # Multi-stage + debian-slim (32.9 MB)
+│   └── Dockerfile.step4     # musl static + scratch (1.53 MB)
 ├── dotnet/
 │   ├── Program.cs           # Product API (ASP.NET Minimal API)
 │   ├── Models/Product.cs
