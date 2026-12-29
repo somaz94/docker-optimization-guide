@@ -59,10 +59,10 @@ A hands-on, step-by-step guide to reducing Docker image sizes by up to **98%**. 
 
 | Step | Base Image | Technique | Size | Reduction |
 |------|-----------|-----------|------|-----------|
-| 1 | `rust:1.94` | Naive build | **755 MB** | - |
-| 2 | `rust:1.94-slim` | Slim base | **486 MB** | -35.6% |
-| 3 | `rust:1.94-slim` + `debian-slim` | Multi-stage build | **94.8 MB** | -87.4% |
-| 4 | `rust:1.94-alpine` + `scratch` | Static musl build + scratch | **64.8 MB** | -91.4% |
+| 1 | `rust:1.101` | Naive build | **755 MB** | - |
+| 2 | `rust:1.101-slim` | Slim base | **486 MB** | -35.6% |
+| 3 | `rust:1.101-slim` + `debian-slim` | Multi-stage build | **94.8 MB** | -87.4% |
+| 4 | `rust:1.101-alpine` + `scratch` | Static musl build + scratch | **64.8 MB** | -91.4% |
 
 <br/>
 
@@ -223,7 +223,7 @@ CMD ["java", "-jar", "target/book-api-1.0.0.jar"]
 <summary><b>Rust - Dockerfile.step1</b> (755 MB)</summary>
 
 ```dockerfile
-FROM rust:1.94
+FROM rust:1.101
 
 WORKDIR /app
 
@@ -372,7 +372,7 @@ CMD ["java", "-jar", "app.jar"]
 <summary><b>Rust - Dockerfile.step2</b> (486 MB, -35.6%)</summary>
 
 ```dockerfile
-FROM rust:1.94-slim
+FROM rust:1.101-slim
 
 WORKDIR /app
 
@@ -391,7 +391,7 @@ EXPOSE 8080
 CMD ["./target/release/note-api"]
 ```
 
-**Key change**: `rust:1.94-slim` removes docs and extra tools, but the Rust toolchain is still large.
+**Key change**: `rust:1.101-slim` removes docs and extra tools, but the Rust toolchain is still large.
 </details>
 
 <details>
@@ -559,7 +559,7 @@ CMD ["java", "-jar", "app.jar"]
 <summary><b>Rust - Dockerfile.step3</b> (94.8 MB, -87.4%)</summary>
 
 ```dockerfile
-FROM rust:1.94-slim AS builder
+FROM rust:1.101-slim AS builder
 
 WORKDIR /app
 
@@ -813,7 +813,7 @@ CMD ["java", "org.springframework.boot.loader.launch.JarLauncher"]
 <summary><b>Rust - Dockerfile.step4</b> (64.8 MB, -91.4%)</summary>
 
 ```dockerfile
-FROM rust:1.94-alpine AS builder
+FROM rust:1.101-alpine AS builder
 
 WORKDIR /app
 
@@ -837,7 +837,7 @@ ENTRYPOINT ["/note-api"]
 ```
 
 **Key changes**:
-- `rust:1.94-alpine` + musl target for fully static binary
+- `rust:1.101-alpine` + musl target for fully static binary
 - `--target x86_64-unknown-linux-musl`: Links against musl libc for `scratch` compatibility
 - `FROM scratch`: Zero-byte base image, same as Go Step 4
 - Release profile in `Cargo.toml` enables `opt-level = "z"`, `lto = true`, `strip = true`, and `panic = "abort"` for smallest binary
